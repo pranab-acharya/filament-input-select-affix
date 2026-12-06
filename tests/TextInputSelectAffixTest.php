@@ -16,9 +16,15 @@ function makeUnitSelect(): Select
 
 function makeAffixSchema(TextInputSelectAffix $field, ?Livewire $livewire = null): Schema
 {
-    return Schema::make($livewire ?? Livewire::make())
+    $schema = Schema::make($livewire ?? Livewire::make())
         ->statePath('data')
         ->components([$field]);
+
+    // Filament binds a component to its schema container lazily, when the schema resolves its components
+    // (in a real request this happens on render / hydration). Do it here so the field's state path resolves.
+    $schema->getComponents(withActions: false, withHidden: true);
+
+    return $schema;
 }
 
 beforeEach(function (): void {
