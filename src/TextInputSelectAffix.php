@@ -28,7 +28,7 @@ class TextInputSelectAffix extends TextInput
 
     protected string $position = 'suffix';
 
-    public function select(Closure | Select $closure): static
+    public function select(Closure|Select $closure): static
     {
         if ($closure instanceof Select) {
             $this->selectComponentClosure = fn () => $closure;
@@ -86,7 +86,7 @@ class TextInputSelectAffix extends TextInput
         return $schema;
     }
 
-    public function getPrefixLabel(): string | Htmlable | null
+    public function getPrefixLabel(): string|Htmlable|null
     {
         if ($this->hasSelect() && ($this->getPosition() === 'prefix')) {
             return $this->makeSelectAffix();
@@ -95,7 +95,7 @@ class TextInputSelectAffix extends TextInput
         return parent::getPrefixLabel();
     }
 
-    public function getSuffixLabel(): string | Htmlable | null
+    public function getSuffixLabel(): string|Htmlable|null
     {
         if ($this->hasSelect() && ($this->getPosition() !== 'prefix')) {
             return $this->makeSelectAffix();
@@ -207,7 +207,7 @@ class TextInputSelectAffix extends TextInput
                 return '';
             }
 
-            return '<div class="fi-input-wrp-actions">' . $select->toHtml() . '</div>';
+            return '<div class="fi-input-wrp-actions">'.$select->toHtml().'</div>';
         };
 
         return new class($getHtml) implements Htmlable
