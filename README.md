@@ -13,18 +13,28 @@ this input enables you to render a select next to an input in a seamless fashion
 ![dark example](https://github.com/marvinosswald/filament-input-select-affix/blob/main/.github/images/example_dark.png?raw=true)
 
 
+## Compatibility
+
+| Package version | Filament | Laravel          | PHP           |
+|-----------------|----------|------------------|---------------|
+| `0.3.x`         | `^3.0`   | 10 / 11 / 12     | 8.1 - 8.4     |
+| `main` (4.x line) | `^4.0` | 11.28 / 12 / 13  | 8.2 - 8.4     |
+
+### Upgrading from the Filament 3 version
+
+- Upgrade Filament to v4 first (see the [Filament upgrade guide](https://filamentphp.com/docs/4.x/upgrade-guide)).
+- The `->select(...)` / `->position(...)` API is unchanged (the select is still `Filament\Forms\Components\Select`).
+- The package no longer has a Blade view, so there is nothing to publish. Delete `resources/views/vendor/filament-input-select-affix` if you published the v3 view.
+- `getSelectComponent()` returns a `Filament\Schemas\Schema` instead of a `ComponentContainer`.
+- As in v3, the select is a sibling of the input in state (`weight_value` + `weight_unit`), not a child component, so its own `afterStateUpdated()`, `dehydrated(false)` and async option search (`getSearchResultsUsing()`) are not wired up. Use the input's hooks instead.
+- If you want the select to be a first-class field, Filament 4's `FusedGroup` can do this natively.
+
 ## Installation
 
 You can install the package via composer:
 
 ```bash
 composer require marvinosswald/filament-input-select-affix
-```
-
-Optionally, you can publish the views using
-
-```bash
-php artisan vendor:publish --tag="filament-input-select-affix-views"
 ```
 
 ## Usage

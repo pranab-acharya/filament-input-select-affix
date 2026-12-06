@@ -2,6 +2,21 @@
 
 All notable changes to `filament-input-select-affix` will be documented in this file.
 
+## Unreleased - Filament 4 / Laravel 13
+
+### Breaking
+
+- Requires Filament `^4.0`, PHP `^8.2` and Laravel 11.28 / 12 / 13. Filament 3 is no longer supported; stay on `0.3.x` for Filament 3.
+- The package no longer ships a Blade view (Filament 4 text inputs render through `toEmbeddedHtml()`), so the `filament-input-select-affix-views` publish tag is gone. Delete any previously published `resources/views/vendor/filament-input-select-affix` directory, it is not compatible with Filament 4.
+- `getSelectComponent()` now returns a `Filament\Schemas\Schema` (was `Filament\Forms\ComponentContainer`).
+
+### Changed
+
+- The select is injected as the input's prefix / suffix, so everything else on the text input (accessibility attributes, required markers, etc.) is Filament's own rendering.
+- Clicking the select no longer focuses the text input (the affix gets Filament's `fi-input-wrp-actions` marker class).
+- The select's validation messages are now merged too (previously only rules and attributes).
+- The test file is now named `TextInputSelectAffixTest.php` so Pest actually discovers it, and a render / validation / hydration suite was added.
+
 ## 0.3.0 - 2025-04-12
 
 Laravel 12 compatibility thanks to @laravel-shift ( and [KarelBrijs](https://github.com/KarelBrijs) for making me notice the PR)
